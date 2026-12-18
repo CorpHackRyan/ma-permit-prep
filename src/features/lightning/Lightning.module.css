@@ -125,6 +125,100 @@
   background: var(--color-correct-bg);
 }
 
+.choice[aria-disabled='true'] {
+  cursor: default;
+}
+
+.choiceWrong {
+  border-color: var(--color-wrong);
+  background: var(--color-wrong-bg);
+}
+
+.choiceDim {
+  opacity: 0.5;
+}
+
+.reveal {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-left: 5px solid;
+  border-radius: var(--radius-md);
+  animation: rise 200ms var(--ease-out);
+}
+
+.revealRight {
+  background: var(--color-correct-bg);
+  border-color: var(--color-correct);
+}
+
+.revealWrong {
+  background: var(--color-wrong-bg);
+  border-color: var(--color-wrong);
+}
+
+.reveal p {
+  margin: 0;
+}
+
+.verdict {
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.revealRight .verdict {
+  color: var(--color-correct);
+}
+
+.revealWrong .verdict {
+  color: var(--color-wrong);
+}
+
+.why {
+  line-height: 1.5;
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 3.25rem;
+  margin-top: var(--space-2);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-asphalt);
+  color: #fff;
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.countRing {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+  font-family: var(--font-rounded);
+  font-weight: 900;
+  animation: tick 1s var(--ease-out);
+}
+
+@keyframes tick {
+  from {
+    transform: scale(1.4);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
 .doneHero {
   display: grid;
   justify-items: center;

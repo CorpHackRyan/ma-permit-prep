@@ -13,6 +13,8 @@ import ui from '../../styles/ui.module.css'
 import styles from './Lightning.module.css'
 
 export const ROUND_SECONDS = 60
+/** Pause after each answer to take in right/wrong before moving on. The round clock is stopped meanwhile. */
+export const REVIEW_SECONDS = 3
 
 type Phase = 'intro' | 'play' | 'done'
 interface Miss {
@@ -29,9 +31,14 @@ export function LightningPage() {
   const [misses, setMisses] = useState<Miss[]>([])
   const [left, setLeft] = useState(ROUND_SECONDS)
   const [flash, setFlash] = useState<'right' | 'wrong' | null>(null)
+  const [picked, setPicked] = useState<string | null>(null)
+  const [countdown, setCountdown] = useState(0)
   const [newBest, setNewBest] = useState(false)
   const endsAt = useRef(0)
+  /** Round time left (ms) frozen while the answer is on screen; null while the clock runs. */
+  const pausedMs = useRef<number | null>(null)
   const scoreRef = useRef(0)
+  const nextRef = useRef<HTMLButtonElement>(null)
 
   const q = deck[i]
   const choices = useMemo(() => (q ? shuffle([q.correct, ...q.wrong]) : []), [q])
@@ -39,6 +46,7 @@ export function LightningPage() {
   useEffect(() => {
     if (phase !== 'play') return
     const t = setInterval(() => {
+      if (pausedMs.current !== null) return
       const s = Math.max(0, Math.ceil((endsAt.current - Date.now()) / 1000))
       setLeft(s)
       if (s === 0) {
@@ -52,6 +60,31 @@ export function LightningPage() {
     return () => clearInterval(t)
   }, [phase, recordLightning, play])
 
+  // Count down while the answer is shown, then move on.
+  useEffect(() => {
+    if (!picked) return
+    nextRef.current?.focus({ preventScroll: true })
+    nextRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+    const t = setInterval(() => setCountdown((c) => c - 1), 1000)
+    return () => clearInterval(t)
+  }, [picked])
+
+  function advance() {
+    if (pausedMs.current !== null) endsAt.current = Date.now() + pausedMs.current
+    pausedMs.current = null
+    setPicked(null)
+    setFlash(null)
+    setI((n) => n + 1)
+  }
+
+  const advanceRef = useRef(advance)
+  useEffect(() => {
+    advanceRef.current = advance
+  })
+  useEffect(() => {
+    if (picked && countdown <= 0) advanceRef.current()
+  }, [picked, countdown])
+
   function start() {
     // Skip diagram questions: they take too long to read at lightning speed. Signs are quick to see, so they stay.
     setDeck(shuffle(QUESTION_BANK.filter((x) => !x.diagramId)))
@@ -61,13 +94,17 @@ export function LightningPage() {
     setMisses([])
     setLeft(ROUND_SECONDS)
     setNewBest(false)
+    setPicked(null)
+    setFlash(null)
+    pausedMs.current = null
     endsAt.current = Date.now() + ROUND_SECONDS * 1000
     play('tap')
     setPhase('play')
   }
 
   function answer(choice: string) {
-    if (flash || !q) return
+    if (picked || !q) return
+    pausedMs.current = Math.max(0, endsAt.current - Date.now())
     const ok = choice === q.correct
     recordAnswer(q.id, ok, 'lightning')
     play(ok ? 'correct' : 'wrong')
@@ -77,10 +114,8 @@ export function LightningPage() {
       setScore(scoreRef.current)
     } else setMisses((m) => [...m, { q, chosen: choice }])
     setFlash(ok ? 'right' : 'wrong')
-    setTimeout(() => {
-      setFlash(null)
-      setI((n) => n + 1)
-    }, ok ? 250 : 600)
+    setPicked(choice)
+    setCountdown(REVIEW_SECONDS)
   }
 
   if (phase === 'intro') {
@@ -91,7 +126,7 @@ export function LightningPage() {
         </div>
         <Mascot mood="cool" size={170} />
         <h1>Lightning Round</h1>
-        <p className={ui.lede}>60 seconds. As many as you can. No explanations until the end, just go!</p>
+        <p className={ui.lede}>60 seconds. As many as you can. After each answer you get {REVIEW_SECONDS} seconds to see why, and the clock stops while you read.</p>
         <p className={styles.best}>
           Your best: <strong>{state.lightningBest}</strong>
         </p>
@@ -178,12 +213,31 @@ export function LightningPage() {
               <button
                 key={c}
                 type="button"
-                className={`${styles.choice} ${flash && c === q.correct ? styles.choiceRight : ''}`}
+                aria-disabled={picked !== null}
+                className={`${styles.choice} ${
+                  picked === null ? '' : c === q.correct ? styles.choiceRight : c === picked ? styles.choiceWrong : styles.choiceDim
+                }`}
                 onClick={() => answer(c)}
               >
+                {picked !== null && c === q.correct && <span aria-hidden="true">✓ </span>}
+                {picked !== null && c === picked && c !== q.correct && <span aria-hidden="true">✗ </span>}
                 {c}
               </button>
             ))}
+          </div>
+          <div aria-live="polite">
+            {picked !== null && (
+              <div className={`${styles.reveal} ${picked === q.correct ? styles.revealRight : styles.revealWrong}`}>
+                <p className={styles.verdict}>{picked === q.correct ? 'Correct! +1' : `Answer: ${q.correct}`}</p>
+                <p className={styles.why}>{q.explanation}</p>
+                <button ref={nextRef} type="button" className={styles.next} onClick={advance}>
+                  <span className={styles.countRing} key={countdown} aria-hidden="true">
+                    {Math.max(countdown, 1)}
+                  </span>
+                  Next <span className="visually-hidden">(continues automatically)</span>
+                </button>
+              </div>
+            )}
           </div>
         </>
       )}

@@ -178,9 +178,32 @@ describe('learning extras', () => {
     await user.click(await screen.findByRole('button', { name: /start/i }))
     expect(screen.getByRole('timer')).toHaveAccessibleName('60 seconds left')
     const prompt = screen.getByRole('heading', { level: 2 }).textContent!
-    const q = QUESTION_BANK.find((x) => x.prompt === prompt)!
+    const q = lightningQuestion(prompt)
     await user.click(screen.getByRole('button', { name: q.correct }))
     expect(loadState().answers[0]).toMatchObject({ qid: q.id, correct: true, mode: 'lightning' })
+  })
+
+  it('Lightning Round pauses on each answer with a countdown before moving on', async () => {
+    const user = userEvent.setup()
+    renderAt('/lightning')
+    await user.click(await screen.findByRole('button', { name: /start/i }))
+    const prompt = screen.getByRole('heading', { level: 2 }).textContent!
+    const q = lightningQuestion(prompt)
+    await user.click(screen.getByRole('button', { name: q.wrong[0] }))
+
+    expect(screen.getByText(`Answer: ${q.correct}`)).toBeInTheDocument()
+    expect(screen.getByText(q.explanation)).toBeInTheDocument()
+    const next = screen.getByRole('button', { name: /next/i })
+    expect(next).toHaveTextContent('3')
+
+    // The round clock is stopped while she reads.
+    await new Promise((r) => setTimeout(r, 1200))
+    expect(screen.getByRole('timer')).toHaveAccessibleName('60 seconds left')
+    expect(screen.getByRole('button', { name: /next/i })).toHaveTextContent('2')
+
+    await user.click(screen.getByRole('button', { name: /next/i }))
+    expect(screen.queryByText(q.explanation)).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2 }).textContent).not.toBe(prompt)
   })
 
   it('Numbers to know hides answers until tapped', async () => {
@@ -213,6 +236,12 @@ describe('learn', () => {
     expect(screen.getByRole('link', { name: /quiz me/i })).toHaveAttribute('href', '/practice/alcohol')
   })
 })
+
+/** The Lightning question on screen. Several sign questions share a prompt, so match the visible choices too. */
+function lightningQuestion(prompt: string) {
+  const labels = new Set(screen.getAllByRole('button').map((b) => b.textContent))
+  return QUESTION_BANK.find((x) => x.prompt === prompt && labels.has(x.correct) && x.wrong.every((w) => labels.has(w)))!
+}
 
 function escape(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
