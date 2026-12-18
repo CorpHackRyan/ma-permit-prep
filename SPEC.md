@@ -1,12 +1,12 @@
 # Spec: MA Permit Prep — V1
 
-Status: approved 2026-12-18 (open questions answered)
+Status: approved 2026-12-18. Scope widened 2026-12-18 (see "Experience requirements"): build all 21 tasks.
 
 ## Objective
 
 A study app for one teen getting ready for the **Massachusetts RMV learner's permit knowledge test**. It should teach everything in the official *Massachusetts Driver's Manual* that the test covers, let her practice by topic, and give her full mock exams until she passes them reliably.
 
-**User:** one student, studying mostly on a phone, sometimes on a laptop. A parent may check how she's doing.
+**User:** one student, studying **mostly on an iPhone** (Safari / Home Screen app), sometimes on a laptop. A parent may check how she's doing. **She has to enjoy using it**: it should feel like a well-made 2027 app she wants to open, not homework.
 
 **Success looks like:** she scores at least 90% on several mock exams in a row before test day, and she can explain the reasoning behind each answer, not just remember which letter it was.
 
@@ -17,6 +17,15 @@ A study app for one teen getting ready for the **Massachusetts RMV learner's per
 4. **Mock exam:** I can take a practice test in the real test's format (25 multiple-choice questions, 18 correct to pass, **25-minute time limit**, per Driver's Manual Ch. 1 p. 16), with no hints until I finish, then review what I missed.
 5. **Weak spots:** questions I miss come back more often until I get them right several times.
 6. **Progress:** I can see how well I know each topic, my mock exam history, an "are you ready?" indicator, and a countdown to my test date with a daily study goal.
+
+## Experience requirements (added 2026-12-18)
+
+- **iPhone first:** designed at 390×844 first. Installs as a Home Screen web app (manifest, apple-touch-icon, standalone, `viewport-fit=cover`, safe-area insets). Thumb-reachable controls, tap targets of at least 44px, no hover-only UI, respects Dynamic Type sizing, `100dvh` layouts.
+- **Works offline** after the first visit (hand-written service worker), so she can study anywhere. This item moved up from Deferred.
+- **Modern platform:** dark mode that follows the system setting, View Transitions between screens (if unsupported, the screen just changes instantly), `prefers-reduced-motion` respected, CSS nesting and container queries.
+- **Images:** all original inline SVG: about 60 road signs, plus diagrams for situations that are easier to understand as a picture (intersections and right-of-way, pavement markings, parking distances, following distance). No stock images and no third-party art.
+- **Sound:** short UI sounds (correct, wrong, streak, level-up, exam pass) made with the Web Audio API, so there are no audio files to license. Off by default until the first tap (iOS rule), with a mute toggle that's remembered.
+- **Motivation:** XP and levels, a daily streak, a daily goal ring, about 15 badges, celebration effects on milestones and passed mocks, and an "exam-ready" meter. All of it is based on real learning (correct answers, mastered questions), so XP can't be farmed by tapping fast.
 
 ## Content: the main risk
 
@@ -123,7 +132,6 @@ export interface Question {
 
 ## Out of Scope (Deferred to V2)
 
-- Offline/PWA install: nice for studying in the car, but not needed to start.
 - Multiple student profiles or a parent dashboard: only one student for now.
 - Sync across devices or accounts: needs a backend.
 - Spanish or other languages: the RMV offers the test in other languages, but English is enough for now.

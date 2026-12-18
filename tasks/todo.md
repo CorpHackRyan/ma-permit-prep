@@ -74,3 +74,12 @@ Source: `tasks/plan.md`, `SPEC.md`. Every task also has to pass: `npm run build`
 - [ ] **T21: README** with dev, preview and LAN `--host` instructions
 
 ### Checkpoint D: V1 done: 250 or more verified questions, about 60 signs, every SPEC success criterion met
+
+## Phase 5: Experience (added 2026-12-18, from the widened spec)
+
+- [ ] **T22: iPhone install + offline**: manifest, icons, apple meta tags, safe areas, hand-written service worker. Verify: build output has the manifest and SW; Lighthouse-style manual check on iPhone
+- [ ] **T23: Sound**: Web Audio sound effects (correct, wrong, streak, level-up, pass), a mute toggle that's remembered, unlocks on first tap. Verify: unit test that a muted store plays nothing
+- [ ] **T24: Motivation**: XP and levels, streak, daily goal ring, badges, celebration effects, all calculated from the answer log. Verify: unit tests for XP, streak and badges
+- [ ] **T25: Diagrams**: SVG scene diagrams attached to questions and lessons (right-of-way, pavement markings, parking, following distance). Verify: gallery renders; content check confirms every referenced diagram exists
+- [ ] **T26: Modern polish**: dark mode, View Transitions, reduced-motion support, Dynamic Type check
+- [ ] **T27: Get Ready screen (added 2026-12-18 by request)**: interactive version of the RMV "Standard Class D or M Driver's License Documents Checklist" (LIC115_0723), choices saved, link to the original PDF served from `public/docs/`. Includes permit-day facts from the manual (age 16, $30 fee, vision test, parent signature if under 18). Verify: RTL test checks off an item and it survives a reload
