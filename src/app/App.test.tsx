@@ -5,6 +5,7 @@ import { RouterProvider } from 'react-router/dom'
 import { describe, expect, it } from 'vitest'
 import { getQuestion, QUESTION_BANK } from '../content/questions'
 import { loadState } from '../lib/storage'
+import { REVIEW_SECONDS } from '../features/lightning/LightningPage'
 import { routes } from './routes'
 
 function renderAt(path: string) {
@@ -194,12 +195,12 @@ describe('learning extras', () => {
     expect(screen.getByText(`Answer: ${q.correct}`)).toBeInTheDocument()
     expect(screen.getByText(q.explanation)).toBeInTheDocument()
     const next = screen.getByRole('button', { name: /next/i })
-    expect(next).toHaveTextContent('3')
+    expect(next).toHaveTextContent(String(REVIEW_SECONDS))
 
     // The round clock is stopped while she reads.
     await new Promise((r) => setTimeout(r, 1200))
     expect(screen.getByRole('timer')).toHaveAccessibleName('60 seconds left')
-    expect(screen.getByRole('button', { name: /next/i })).toHaveTextContent('2')
+    expect(screen.getByRole('button', { name: /next/i })).toHaveTextContent(String(REVIEW_SECONDS - 1))
 
     await user.click(screen.getByRole('button', { name: /next/i }))
     expect(screen.queryByText(q.explanation)).not.toBeInTheDocument()

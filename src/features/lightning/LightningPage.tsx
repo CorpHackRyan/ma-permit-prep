@@ -14,7 +14,7 @@ import styles from './Lightning.module.css'
 
 export const ROUND_SECONDS = 60
 /** Pause after each answer to take in right/wrong before moving on. The round clock is stopped meanwhile. */
-export const REVIEW_SECONDS = 3
+export const REVIEW_SECONDS = 6
 
 type Phase = 'intro' | 'play' | 'done'
 interface Miss {
