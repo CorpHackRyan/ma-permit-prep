@@ -88,18 +88,19 @@ tests/            → integration tests. Unit tests sit next to the file they te
 
 ```ts
 // src/content/types.ts
-export type TopicId = 'licensing-jol' | 'signs' | 'right-of-way' | 'oui-alcohol' /* … */;
+export type TopicId = 'licensing' | 'signs' | 'right-of-way' | 'alcohol' /* … 13 in all */;
 
 export interface Question {
-  id: string;                 // stable, e.g. "jol-007"
+  id: string;                      // stable, e.g. "lic-007"; prefix matches the topic
   topic: TopicId;
   prompt: string;
-  choices: [string, string, string, string];
-  answerIndex: 0 | 1 | 2 | 3;
-  explanation: string;        // why, in plain language
-  source: { chapter: string; section?: string };
-  verified: boolean;          // false = hidden from the app
-  signId?: string;            // for sign-based questions
+  correct: string;                 // shuffled in with the wrong answers at runtime
+  wrong: [string, string, string];
+  explanation: string;             // why, in plain language
+  source: { chapter: 1 | 2 | 3 | 4 | 5; page: number; section: string };
+  verified: boolean;               // false = hidden from the app
+  signId?: string;                 // road sign shown with the question
+  diagramId?: string;              // scene diagram shown with the question
 }
 ```
 
@@ -112,7 +113,7 @@ export interface Question {
 
 - **Unit (Vitest):** exam assembly (25 questions, spread across topics, no duplicates), scoring and pass threshold, scheduler, storage migrations.
 - **Component (RTL):** answering a question, showing feedback, finishing an exam, the review screen.
-- **Content check script:** runs in `npm test`. It fails the build on a missing citation, a duplicate id, a bad `answerIndex`, or duplicate choices.
+- **Content check script:** runs in `npm test`. It fails the build on a missing citation, a duplicate id, a wrong-answer count other than 3, an all/none-of-the-above choice, or duplicate choices.
 - Coverage goal: at least 90% for `src/lib/`. No coverage number for UI.
 
 ## Boundaries

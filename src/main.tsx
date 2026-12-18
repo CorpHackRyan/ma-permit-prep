@@ -12,3 +12,12 @@ createRoot(root).render(
     <RouterProvider router={router} />
   </StrictMode>,
 )
+
+// Offline support (production builds only; the dev server stays cache-free).
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Offline mode is optional: the app works without it.
+    })
+  })
+}

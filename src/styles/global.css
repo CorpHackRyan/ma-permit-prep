@@ -8,6 +8,16 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--color-bg);
+}
+
+/* iPhone Dynamic Type: the root size follows the user's text-size setting, and every rem scales with it. */
+@supports (font: -apple-system-body) {
+  html {
+    font: -apple-system-body;
+  }
 }
 
 body {
@@ -17,29 +27,58 @@ body {
   line-height: var(--leading);
   color: var(--color-text);
   background: var(--color-bg);
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  line-height: 1.2;
   margin: 0 0 var(--space-3);
+  text-wrap: balance;
+  letter-spacing: -0.01em;
 }
 
 h1 {
   font-size: var(--text-2xl);
+  font-weight: 800;
 }
 
 h2 {
   font-size: var(--text-xl);
+  font-weight: 750;
+}
+
+h3 {
+  font-size: var(--text-lg);
 }
 
 p {
   margin: 0 0 var(--space-4);
+  text-wrap: pretty;
 }
 
 a {
   color: var(--color-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+img,
+svg {
+  max-width: 100%;
 }
 
 :focus-visible {
@@ -59,9 +98,26 @@ a {
   border: 0;
 }
 
+/* Page-to-page cross-fade (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

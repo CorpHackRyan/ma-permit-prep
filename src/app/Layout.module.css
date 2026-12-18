@@ -11,35 +11,84 @@
   padding: var(--space-2) var(--space-3);
   background: var(--color-surface);
   border-radius: var(--radius-sm);
-  z-index: 10;
+  z-index: 70;
 }
 
 .skipLink:focus {
-  top: var(--space-2);
+  top: calc(env(safe-area-inset-top) + var(--space-2));
+}
+
+/* Translucent iOS-style bars */
+.header,
+.nav {
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
 }
 
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
+  justify-content: space-between;
+  min-height: calc(var(--header-height) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(var(--space-4), env(safe-area-inset-right)) 0 max(var(--space-4), env(safe-area-inset-left));
   border-bottom: 1px solid var(--color-border);
+  view-transition-name: app-header;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-weight: 700;
+  min-height: var(--tap);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  text-decoration: none;
 }
 
 /* Small yellow diamond: a nod to warning signs */
 .brandMark {
-  width: 0.875rem;
-  height: 0.875rem;
+  width: 0.9rem;
+  height: 0.9rem;
   background: var(--color-highlight);
-  border: 2px solid var(--color-text);
+  border: 2px solid var(--color-asphalt);
+  border-radius: 2px;
   transform: rotate(45deg);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 1.25rem;
+}
+
+.levelChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.25rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+  font-weight: 800;
+  font-size: var(--text-sm);
+  text-decoration: none;
 }
 
 .main {
@@ -47,23 +96,26 @@
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: var(--space-5) var(--space-4) calc(var(--nav-height) + var(--space-5));
+  padding: var(--space-4) max(var(--space-4), env(safe-area-inset-right))
+    calc(var(--nav-height) + env(safe-area-inset-bottom) + var(--space-6)) max(var(--space-4), env(safe-area-inset-left));
 }
 
-/* Mobile: fixed bottom tab bar */
+/* iPhone: fixed bottom tab bar above the home indicator */
 .nav {
   position: fixed;
   inset: auto 0 0 0;
-  background: var(--color-surface);
+  z-index: 20;
   border-top: 1px solid var(--color-border);
-  padding-bottom: env(safe-area-inset-bottom);
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  view-transition-name: app-nav;
 }
 
 .navList {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
+  max-width: var(--content-max);
   list-style: none;
 }
 
@@ -72,41 +124,48 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
+  gap: 2px;
   min-height: var(--nav-height);
-  font-size: var(--text-sm);
+  font-size: 0.6875rem;
+  font-weight: 600;
   color: var(--color-text-muted);
   text-decoration: none;
 }
 
 .navIcon {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.6rem;
+  height: 1.6rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: transform 200ms var(--ease-spring);
 }
 
 .active {
   color: var(--color-primary);
-  font-weight: 700;
 }
 
-/* Desktop: nav moves into a top bar under the header */
+.active .navIcon {
+  transform: translateY(-1px) scale(1.08);
+  fill: var(--color-primary-soft);
+}
+
+/* Tablet/desktop: nav moves under the header */
 @media (min-width: 48rem) {
   .nav {
-    position: static;
-    order: -1;
+    position: sticky;
+    top: calc(var(--header-height) + env(safe-area-inset-top));
+    order: 0;
     border-top: none;
     border-bottom: 1px solid var(--color-border);
     padding-bottom: 0;
   }
 
-  .header {
-    order: -2;
-    border-bottom: none;
+  .main {
+    order: 1;
+    padding-bottom: var(--space-7);
   }
 
   .navList {
@@ -117,6 +176,7 @@
 
   .navLink {
     flex-direction: row;
+    gap: var(--space-2);
     min-height: 3rem;
     padding: 0 var(--space-4);
     font-size: var(--text-base);
@@ -125,9 +185,5 @@
   .navIcon {
     width: 1.25rem;
     height: 1.25rem;
-  }
-
-  .main {
-    padding-bottom: var(--space-7);
   }
 }

@@ -510,13 +510,20 @@ const SCENES: Record<string, () => ReactNode> = {
 
 export const DRAWN_DIAGRAM_IDS: ReadonlySet<string> = new Set(Object.keys(SCENES))
 
-export function Diagram({ id, className }: { id: string; className?: string }) {
+interface DiagramProps {
+  id: string
+  className?: string
+  /** false = quiz mode: hide the caption and use a neutral label so the picture can't give the answer away. */
+  reveal?: boolean
+}
+
+export function Diagram({ id, className, reveal = true }: DiagramProps) {
   const draw = SCENES[id]
   const meta = getDiagram(id)
   if (!draw || !meta) return null
   return (
     <figure className={className ? `${styles.figure} ${className}` : styles.figure}>
-      <svg viewBox="0 0 240 160" role="img" aria-label={meta.alt} className={styles.svg}>
+      <svg viewBox="0 0 240 160" role="img" aria-label={reveal ? meta.alt : 'Diagram for this question'} className={styles.svg}>
         <defs>
           <marker id="dg-arrow" viewBox="0 0 10 10" refX={5} refY={5} markerWidth={4} markerHeight={4} orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 Z" fill={K.arrow} />
@@ -527,7 +534,7 @@ export function Diagram({ id, className }: { id: string; className?: string }) {
         </defs>
         {draw()}
       </svg>
-      <figcaption className={styles.caption}>{meta.caption}</figcaption>
+      {reveal && <figcaption className={styles.caption}>{meta.caption}</figcaption>}
     </figure>
   )
 }

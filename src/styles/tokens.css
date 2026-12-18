@@ -1,30 +1,37 @@
 /*
- * Design tokens. Palette borrows from road signage: guide-sign green for
- * primary actions, warning-sign yellow for highlights, asphalt neutrals.
- * All text/background pairs meet WCAG AA (4.5:1).
+ * Design tokens. The palette comes from road signage: guide-sign green for
+ * primary actions, warning yellow for rewards and highlights, asphalt neutrals.
+ * light-dark() gives every token a dark-mode value (follows the iPhone setting).
+ * Text/background pairs meet WCAG AA in both schemes.
  */
 :root {
+  color-scheme: light dark;
+
   /* Neutrals */
-  --color-bg: #f6f5f1;
-  --color-surface: #ffffff;
-  --color-surface-sunken: #ecebe6;
-  --color-border: #d6d4cc;
-  --color-text: #1c1f23;
-  --color-text-muted: #545a61;
+  --color-bg: light-dark(#f4f3ee, #0f1113);
+  --color-surface: light-dark(#ffffff, #1b1e22);
+  --color-surface-2: light-dark(#ecebe5, #24282d);
+  --color-border: light-dark(#dcdad2, #33383e);
+  --color-text: light-dark(#1a1d21, #f1f2f3);
+  --color-text-muted: light-dark(#555b62, #a9b0b8);
 
   /* Brand */
-  --color-primary: #0b6b47;        /* guide-sign green */
-  --color-primary-hover: #08553a;
-  --color-on-primary: #ffffff;
-  --color-highlight: #ffd23f;      /* warning-sign yellow, decorative only */
+  --color-primary: light-dark(#0b6b47, #35c48a);
+  --color-primary-strong: light-dark(#08553a, #5bd8a3);
+  --color-on-primary: light-dark(#ffffff, #04261a);
+  --color-primary-soft: light-dark(#e2f1ea, #12352a);
+  --color-highlight: #ffd23f;
+  --color-on-highlight: #1a1d21;
+  --color-asphalt: #2b2f35;
 
-  /* Feedback (always paired with an icon + text) */
-  --color-correct: #146c2e;
-  --color-correct-bg: #e3f3e7;
-  --color-wrong: #b3261e;
-  --color-wrong-bg: #fbe7e5;
+  /* Feedback: always paired with an icon and text, never color alone */
+  --color-correct: light-dark(#146c2e, #5fd37e);
+  --color-correct-bg: light-dark(#e3f3e7, #143220);
+  --color-wrong: light-dark(#b3261e, #ff8a80);
+  --color-wrong-bg: light-dark(#fbe7e5, #3a1714);
+  --color-flame: light-dark(#d9480f, #ff8a4c);
 
-  --color-focus: #1f5fbf;
+  --color-focus: light-dark(#1f5fbf, #8ab4ff);
 
   /* Spacing (4px scale) */
   --space-1: 0.25rem;
@@ -35,19 +42,31 @@
   --space-6: 2rem;
   --space-7: 3rem;
 
-  /* Type */
+  /* Type: rem-based so iOS text size settings carry through */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-rounded: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
   --leading: 1.5;
 
-  /* Shape */
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  /* Shape (iOS-like card radii) */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
 
-  --nav-height: 4rem;
+  --shadow-card: light-dark(0 1px 2px rgb(0 0 0 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.04));
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --nav-height: 3.5rem;
+  --header-height: 3.25rem;
   --content-max: 40rem;
+  --tap: 2.75rem; /* 44px minimum touch target */
 }

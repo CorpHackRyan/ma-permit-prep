@@ -582,10 +582,12 @@ interface RoadSignProps {
   size?: number | string
   /** Hide the sign's name from assistive tech (for "what does this mean?" quizzes). */
   concealName?: boolean
+  /** Hide from assistive tech when nearby text already names the sign. */
+  decorative?: boolean
   className?: string
 }
 
-export function RoadSign({ id, size = 120, concealName = false, className }: RoadSignProps) {
+export function RoadSign({ id, size = 120, concealName = false, decorative = false, className }: RoadSignProps) {
   const draw = ART[id]
   const meta = getSign(id)
   if (!draw) return null
@@ -595,8 +597,9 @@ export function RoadSign({ id, size = 120, concealName = false, className }: Roa
       viewBox="0 0 100 100"
       width={size}
       height={size}
-      role="img"
-      aria-label={label}
+      role={decorative ? undefined : 'img'}
+      aria-label={decorative ? undefined : label}
+      aria-hidden={decorative || undefined}
       className={className ? `${styles.sign} ${className}` : styles.sign}
     >
       {draw()}

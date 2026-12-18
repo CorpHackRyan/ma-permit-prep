@@ -1,4 +1,7 @@
-import { NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { Celebrations } from '../components/Celebrations'
+import { ProgressProvider } from './ProgressProvider'
+import { useProgress } from './progressContext'
 import styles from './Layout.module.css'
 
 const NAV_ITEMS = [
@@ -11,15 +14,43 @@ const NAV_ITEMS = [
 
 export function Layout() {
   return (
+    <ProgressProvider>
+      <Shell />
+    </ProgressProvider>
+  )
+}
+
+function Shell() {
+  const { level, state, updateSettings, play } = useProgress()
+  const soundOn = state.settings.soundOn
+
+  return (
     <div className={styles.shell}>
       <a className={styles.skipLink} href="#main">
         Skip to content
       </a>
       <header className={styles.header}>
-        <span className={styles.brand}>
+        <Link to="/" className={styles.brand} viewTransition>
           <span className={styles.brandMark} aria-hidden="true" />
-          MA Permit Prep
-        </span>
+          Permit Prep
+        </Link>
+        <div className={styles.headerActions}>
+          <button
+            type="button"
+            className={styles.iconButton}
+            aria-pressed={soundOn}
+            aria-label="Sound effects"
+            onClick={() => {
+              updateSettings({ soundOn: !soundOn })
+              if (!soundOn) setTimeout(() => play('tap'), 0)
+            }}
+          >
+            <span aria-hidden="true">{soundOn ? '🔊' : '🔇'}</span>
+          </button>
+          <Link to="/progress" className={styles.levelChip} viewTransition aria-label={`Progress: level ${level.level}, ${level.name}`}>
+            <span aria-hidden="true">★</span> Lv {level.level}
+          </Link>
+        </div>
       </header>
 
       <main id="main" className={styles.main}>
@@ -33,6 +64,7 @@ export function Layout() {
               <NavLink
                 to={item.to}
                 end={item.to === '/'}
+                viewTransition
                 className={({ isActive }) => (isActive ? `${styles.navLink} ${styles.active}` : styles.navLink)}
               >
                 <svg className={styles.navIcon} viewBox="0 0 24 24" aria-hidden="true">
@@ -44,6 +76,8 @@ export function Layout() {
           ))}
         </ul>
       </nav>
+      <Celebrations />
+      <ScrollRestoration />
     </div>
   )
 }
