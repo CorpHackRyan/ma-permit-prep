@@ -54,3 +54,15 @@ export interface Topic {
   examWeight: number
   emoji: string
 }
+
+/** Anything that can be asked as a 4-choice question (bank questions and generated sign quizzes). */
+export interface QuizItem {
+  id: string
+  prompt: string
+  correct: string
+  wrong: readonly string[]
+  explanation: string
+  source: Source
+  signId?: string
+  diagramId?: string
+}
