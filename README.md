@@ -71,6 +71,12 @@ public/         icons, web manifest, RMV checklist PDF
 
 ## Deploying
 
-This is a static site: deploy `dist/` anywhere that serves HTTPS. Two things to configure:
-1. Route unknown paths to `index.html` (SPA fallback).
-2. Don't cache `index.html` or `sw.js`; cache `/assets/*` forever (the file names are content-hashed).
+Same setup as Waterfall:
+
+- **GitHub Actions** (`.github/workflows/ci.yml`) runs lint, the content check, the build and the tests on every push and pull request.
+- **Vercel** (GitHub integration) builds and deploys every push to `main`. Pull requests get preview URLs.
+
+`vercel.json` holds the hosting rules:
+1. Every unknown path is routed to `index.html`, so links like `/practice/signs` work.
+2. `index.html` and `sw.js` are never cached, so updates reach the phone.
+3. `/assets/*` is cached forever (the file names are content-hashed).
