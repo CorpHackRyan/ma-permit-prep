@@ -29,6 +29,9 @@ export interface ProgressValue {
   recordExam: (result: ExamResult) => void
   updateSettings: (patch: Partial<Settings>) => void
   toggleChecklist: (docId: string) => void
+  toggleStar: (qid: string) => void
+  /** Records a finished Lightning Round; returns true for a new best. */
+  recordLightning: (score: number) => boolean
   replaceState: (next: AppState) => void
   resetProgress: () => void
   play: (sound: SoundName) => void

@@ -65,4 +65,6 @@ export interface QuizItem {
   source: Source
   signId?: string
   diagramId?: string
+  /** 'sign' = choices are sign ids, shown as pictures ("Which sign means…?"). */
+  choiceKind?: 'text' | 'sign'
 }

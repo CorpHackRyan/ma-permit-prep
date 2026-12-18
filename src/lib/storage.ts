@@ -1,6 +1,6 @@
 /** Versioned localStorage persistence for everything the student does. */
 
-export type AnswerMode = 'practice' | 'exam' | 'review' | 'signs'
+export type AnswerMode = 'practice' | 'exam' | 'review' | 'signs' | 'lightning'
 
 export interface AnswerEvent {
   qid: string
@@ -44,6 +44,10 @@ export interface AppState {
   checklist: Record<string, boolean>
   /** Badge id → time earned (ms). Stored so "new badge" moments fire once. */
   badges: Record<string, number>
+  /** Questions she saved to come back to. */
+  starred: string[]
+  /** Best Lightning Round score (correct answers in 60 seconds). */
+  lightningBest: number
 }
 
 export const STORAGE_KEY = 'ma-permit-prep:v1'
@@ -55,7 +59,7 @@ export const DEFAULT_SETTINGS: Settings = {
 }
 
 export function emptyState(): AppState {
-  return { version: 1, answers: [], exams: [], settings: { ...DEFAULT_SETTINGS }, checklist: {}, badges: {} }
+  return { version: 1, answers: [], exams: [], settings: { ...DEFAULT_SETTINGS }, checklist: {}, badges: {}, starred: [], lightningBest: 0 }
 }
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -88,7 +92,10 @@ export function normalizeState(raw: unknown): AppState {
     ? Object.fromEntries(Object.entries(raw.badges).filter(([, v]) => typeof v === 'number')) as Record<string, number>
     : {}
 
-  return { version: 1, answers, exams, settings, checklist, badges }
+  const starred = Array.isArray(raw.starred) ? [...new Set(raw.starred.filter((x): x is string => typeof x === 'string'))] : []
+  const lightningBest = typeof raw.lightningBest === 'number' && raw.lightningBest >= 0 ? Math.floor(raw.lightningBest) : 0
+
+  return { version: 1, answers, exams, settings, checklist, badges, starred, lightningBest }
 }
 
 export function loadState(storage: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): AppState {

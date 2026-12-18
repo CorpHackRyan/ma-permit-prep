@@ -68,6 +68,12 @@ describe('badges', () => {
     expect(ids).not.toContain('perfect')
   })
 
+  it('earns Speed Demon from a 10+ lightning round', () => {
+    const ctx = (best: number) => ({ state: { ...stateWith([]), lightningBest: best }, stats: new Map(), bank: QUESTION_BANK, topics: TOPICS, nowMs: NOW })
+    expect(earnedBadgeIds(ctx(10))).toContain('speed-demon')
+    expect(earnedBadgeIds(ctx(9))).not.toContain('speed-demon')
+  })
+
   it('earns comeback only after a fail then a pass', () => {
     const fail = { id: 'a', at: NOW - DAY, score: 12, total: 25, passed: false, durationSec: 600, timedOut: false, answers: [] }
     const pass = { ...fail, id: 'b', at: NOW, score: 19, passed: true }

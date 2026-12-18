@@ -1,0 +1,75 @@
+.mascot {
+  display: block;
+  overflow: visible;
+}
+
+.car {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: idle 3s ease-in-out infinite;
+}
+
+.cheer .car,
+.cool .car {
+  animation: bounce 0.9s var(--ease-spring) infinite;
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.5s infinite;
+}
+
+.sparkles {
+  animation: twinkle 1.2s ease-in-out infinite;
+}
+
+.bubble {
+  animation: float 2s ease-in-out infinite;
+}
+
+.zzz {
+  animation: float 2.4s ease-in-out infinite;
+}
+
+@keyframes idle {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  30% {
+    transform: translateY(-8px) scaleY(1.03);
+  }
+  60% {
+    transform: translateY(0) scaleY(0.96);
+  }
+}
+
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-3px);
+  }
+}

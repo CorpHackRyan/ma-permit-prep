@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react'
 import { useProgress } from '../../app/progressContext'
 import { Confetti } from '../../components/Confetti'
+import { Mascot } from '../../components/Mascot'
+import { RoadProgress } from '../../components/RoadProgress'
 import { haptic } from '../../lib/sound'
 import type { AnswerMode } from '../../lib/storage'
 import ui from '../../styles/ui.module.css'
@@ -54,9 +56,7 @@ export function QuizSession({ items, mode, actions, onExit, title }: QuizSession
         )}
         <div className={styles.topMain}>
           {title && <p className={styles.title}>{title}</p>}
-          <div className={ui.bar} aria-hidden="true">
-            <div className={ui.barFill} style={{ width: `${progress * 100}%` }} />
-          </div>
+          <RoadProgress value={progress} label={`${index} of ${items.length} done`} />
         </div>
       </div>
       <QuestionCard
@@ -84,13 +84,13 @@ function Summary({ results, actions }: { results: Result[]; actions: ReactNode }
   const missed = results.filter((r) => !r.correct)
   const pct = results.length ? right / results.length : 0
   const headline = pct === 1 ? 'Perfect round!' : pct >= 0.8 ? 'Great work!' : pct >= 0.6 ? 'Good effort!' : 'Keep practicing!'
-  const emoji = pct === 1 ? '🏆' : pct >= 0.8 ? '🎉' : pct >= 0.6 ? '👍' : '💪'
+  const mood = pct === 1 ? 'cheer' : pct >= 0.8 ? 'cool' : pct >= 0.6 ? 'happy' : 'think'
 
   return (
     <section className={styles.summary} aria-labelledby="summary-title">
       {pct >= 0.8 && <Confetti />}
-      <div className={styles.summaryEmoji} aria-hidden="true">
-        {emoji}
+      <div className={styles.summaryArt}>
+        <Mascot mood={mood} size={170} />
       </div>
       <h1 id="summary-title" className={styles.summaryTitle}>
         {headline}

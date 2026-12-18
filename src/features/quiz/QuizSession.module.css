@@ -52,9 +52,9 @@
   text-align: center;
 }
 
-.summaryEmoji {
-  font-size: 4rem;
-  line-height: 1;
+.summaryArt {
+  display: grid;
+  place-items: center;
   animation: bump 600ms var(--ease-spring);
 }
 

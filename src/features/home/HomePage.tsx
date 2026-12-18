@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { useProgress } from '../../app/progressContext'
+import { Mascot, type Mood } from '../../components/Mascot'
 import { ProgressRing } from '../../components/ProgressRing'
 import { QUESTION_BANK } from '../../content/questions'
 import { RoadSign } from '../../content/signs/RoadSign'
@@ -32,13 +33,19 @@ export function HomePage() {
       ? { to: '/review', title: `Fix ${toReview} missed questions`, sub: 'Clear your Review list', emoji: '🎯' }
       : { to: '/practice/mixed', title: 'Quick 10', sub: 'Mixed questions, weakest first', emoji: '🎲' }
 
+  const hour = new Date(now).getHours()
+  const mood: Mood = goalMet ? 'cheer' : readiness.ready ? 'cool' : hour >= 22 || hour < 5 ? 'sleepy' : 'happy'
+
   return (
     <div className={ui.stack}>
-      <header>
-        <h1 className={styles.greeting}>{greeting(new Date(now).getHours())}</h1>
-        <p className={ui.muted} style={{ margin: 0 }}>
-          {fresh ? 'Let’s get you ready for your Massachusetts learner’s permit.' : goalMet ? 'Daily goal done. Nice work!' : `${goal - today} more questions to hit today’s goal.`}
-        </p>
+      <header className={styles.greetRow}>
+        <div>
+          <h1 className={styles.greeting}>{greeting(hour)}</h1>
+          <p className={ui.muted} style={{ margin: 0 }}>
+            {fresh ? 'Let’s get you ready for your Massachusetts learner’s permit.' : goalMet ? 'Daily goal done. Nice work!' : `${goal - today} more questions to hit today’s goal.`}
+          </p>
+        </div>
+        <Mascot mood={mood} size={96} className={styles.mascot} />
       </header>
 
       {/* Hero: readiness + countdown */}
@@ -113,6 +120,20 @@ export function HomePage() {
           <span>
             {EXAM_SIZE} Q · {PASS_SCORE} to pass
           </span>
+        </Link>
+        <Link to="/lightning" className={`${styles.tile} ${styles.tileHot}`} viewTransition>
+          <span className={styles.tileIcon} aria-hidden="true">
+            ⚡
+          </span>
+          <strong>Lightning round</strong>
+          <span>60 seconds · best {state.lightningBest}</span>
+        </Link>
+        <Link to="/learn/numbers" className={styles.tile} viewTransition>
+          <span className={styles.tileIcon} aria-hidden="true">
+            🔢
+          </span>
+          <strong>Numbers to know</strong>
+          <span>Speeds, fines, ages</span>
         </Link>
         <Link to="/signs?tab=flashcards" className={styles.tile} viewTransition>
           <span className={styles.tileIcon} aria-hidden="true">

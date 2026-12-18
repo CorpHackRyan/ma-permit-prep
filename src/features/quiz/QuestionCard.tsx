@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useProgress } from '../../app/progressContext'
 import { Citation } from '../../components/Citation'
 import { Diagram } from '../../content/diagrams/Diagram'
+import { getSign } from '../../content/signs/catalog'
 import { RoadSign } from '../../content/signs/RoadSign'
 import { shuffle } from '../../lib/rng'
 import type { QuizItem } from '../../content/types'
@@ -21,11 +23,41 @@ interface QuestionCardProps {
 
 export function QuestionCard({ item, number, total, onAnswer, onNext, nextLabel = 'Next', banner }: QuestionCardProps) {
   const choices = useMemo(() => shuffle([item.correct, ...item.wrong]), [item])
+  const { state, toggleStar } = useProgress()
+  const canStar = !item.id.startsWith('sign:')
+  const starred = state.starred.includes(item.id)
+  const [speaking, setSpeaking] = useState(false)
+  const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window
+
+  // Stop reading aloud when the question changes or the card goes away.
+  useEffect(() => () => window.speechSynthesis?.cancel(), [])
+
+  function readAloud() {
+    const synth = window.speechSynthesis
+    if (speaking) {
+      synth.cancel()
+      setSpeaking(false)
+      return
+    }
+    const text = picked
+      ? `${picked === item.correct ? 'Correct.' : `The answer is: ${item.correct}.`} ${item.explanation}`
+      : `${item.prompt} ${pictures ? '' : choices.map((c, i) => `${LETTERS[i]}: ${c}.`).join(' ')}`
+    const u = new SpeechSynthesisUtterance(text)
+    u.lang = 'en-US'
+    u.rate = 0.95
+    u.onend = () => setSpeaking(false)
+    u.onerror = () => setSpeaking(false)
+    synth.cancel()
+    synth.speak(u)
+    setSpeaking(true)
+  }
   const [picked, setPicked] = useState<string | null>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
   const feedbackRef = useRef<HTMLDivElement>(null)
   const answered = picked !== null
+  const pictures = item.choiceKind === 'sign'
+  const display = (c: string) => (pictures ? (getSign(c)?.name ?? c) : c)
   const gotIt = picked === item.correct
 
   useEffect(() => {
@@ -68,6 +100,24 @@ export function QuestionCard({ item, number, total, onAnswer, onNext, nextLabel 
           Question {number} of {total}
         </span>
         {banner}
+        <span className={styles.tools}>
+          {canSpeak && (
+            <button type="button" className={styles.tool} onClick={readAloud} aria-pressed={speaking} aria-label={speaking ? 'Stop reading' : 'Read aloud'}>
+              <span aria-hidden="true">{speaking ? '⏹' : '🔈'}</span>
+            </button>
+          )}
+          {canStar && (
+            <button
+              type="button"
+              className={`${styles.tool} ${starred ? styles.starOn : ''}`}
+              onClick={() => toggleStar(item.id)}
+              aria-pressed={starred}
+              aria-label="Save for later"
+            >
+              <span aria-hidden="true">{starred ? '★' : '☆'}</span>
+            </button>
+          )}
+        </span>
       </div>
 
       {item.signId && (
@@ -85,7 +135,7 @@ export function QuestionCard({ item, number, total, onAnswer, onNext, nextLabel 
         {item.prompt}
       </h2>
 
-      <ul className={styles.choices} role="list">
+      <ul className={`${styles.choices} ${pictures ? styles.pictureChoices : ''}`} role="list">
         {choices.map((choice, i) => {
           const isCorrect = choice === item.correct
           const state = !answered ? '' : isCorrect ? styles.right : choice === picked ? styles.wrong : styles.dim
@@ -101,7 +151,15 @@ export function QuestionCard({ item, number, total, onAnswer, onNext, nextLabel 
                 <span className={styles.letter} aria-hidden="true">
                   {answered && isCorrect ? '✓' : answered && choice === picked ? '✗' : LETTERS[i]}
                 </span>
-                <span className={styles.choiceText}>{choice}</span>
+                {pictures ? (
+                  <span className={styles.choicePicture}>
+                    <RoadSign id={choice} size={84} concealName={!answered} />
+                    {answered && <span className={styles.choiceCaption}>{display(choice)}</span>}
+                    {!answered && <span className="visually-hidden">Sign {LETTERS[i]}</span>}
+                  </span>
+                ) : (
+                  <span className={styles.choiceText}>{choice}</span>
+                )}
                 {answered && isCorrect && <span className="visually-hidden">(correct answer)</span>}
                 {answered && !isCorrect && choice === picked && <span className="visually-hidden">(your answer, incorrect)</span>}
               </button>
@@ -116,7 +174,7 @@ export function QuestionCard({ item, number, total, onAnswer, onNext, nextLabel 
             <p className={styles.verdict}>{gotIt ? pickPraise(item.id) : 'Not quite.'}</p>
             {!gotIt && (
               <p className={styles.answerLine}>
-                Answer: <strong>{item.correct}</strong>
+                Answer: <strong>{display(item.correct)}</strong>
               </p>
             )}
             <p className={styles.explanation}>{item.explanation}</p>

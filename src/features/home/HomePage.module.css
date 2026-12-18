@@ -1,3 +1,15 @@
+.greetRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.mascot {
+  flex: none;
+  margin-right: calc(-1 * var(--space-2));
+}
+
 .greeting {
   margin: 0 0 var(--space-1);
   font-size: var(--text-2xl);
@@ -216,4 +228,14 @@
   50% {
     transform: scale(1.08) rotate(-3deg);
   }
+}
+
+/* Featured tile: dark "asphalt" card. Declared after .tile so it wins. */
+.tile.tileHot {
+  background: var(--color-asphalt);
+  color: #fff;
+}
+
+.tile.tileHot span:last-child {
+  color: #d5d9dd;
 }

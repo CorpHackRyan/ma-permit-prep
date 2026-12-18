@@ -83,3 +83,13 @@ Source: `tasks/plan.md`, `SPEC.md`. Every task also has to pass: `npm run build`
 - [x] **T25: Diagrams**: SVG scene diagrams attached to questions and lessons (right-of-way, pavement markings, parking, following distance). Verify: gallery renders; content check confirms every referenced diagram exists
 - [x] **T26: Modern polish**: dark mode, View Transitions, reduced-motion support, Dynamic Type check
 - [x] **T27: Get Ready screen (added 2026-12-18 by request)**: interactive version of the RMV "Standard Class D or M Driver's License Documents Checklist" (LIC115_0723), choices saved, link to the original PDF served from `public/docs/`. Includes permit-day facts from the manual (age 16, $30 fee, vision test, parent signature if under 18). Verify: RTL test checks off an item and it survives a reload
+
+## Phase 6: Learning extras (added 2026-12-18 by request)
+
+- [x] **T28: Cleaner exam results**: mascot, topic breakdown, retry missed in place, filterable answer cards, wider desktop layout
+- [x] **T29: Dash mascot + road progress bar** (original SVG art)
+- [x] **T30: Save for later (☆) + Saved practice; read aloud (Web Speech)**
+- [x] **T31: Numbers drill + Numbers to know self-test page**
+- [x] **T32: Lightning Round** (60s, best score, misses explained) + Speed Demon / Number Cruncher badges
+- [x] **T33: Reverse sign quiz** ("Which sign means…?", picture choices)
+

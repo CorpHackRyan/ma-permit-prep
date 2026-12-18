@@ -192,6 +192,12 @@
   animation: rise 220ms var(--ease-out);
 }
 
+.confirm button {
+  min-height: 3rem;
+  padding: 0 var(--space-3);
+  font-size: var(--text-base);
+}
+
 .overview {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-lg);
@@ -232,118 +238,6 @@
 .dotCurrent {
   outline: 3px solid var(--color-highlight);
   outline-offset: 1px;
-}
-
-/* Results */
-.resultHero {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-3);
-  padding: var(--space-5) var(--space-4);
-  border-radius: var(--radius-lg);
-  text-align: center;
-}
-
-.heroPass {
-  background: var(--color-correct-bg);
-}
-
-.heroFail {
-  background: var(--color-surface);
-}
-
-.ringScore {
-  font-family: var(--font-rounded);
-  font-size: var(--text-3xl);
-  font-weight: 800;
-}
-
-.ringScore small {
-  font-size: var(--text-base);
-  color: var(--color-text-muted);
-}
-
-.resultTitle {
-  margin: 0;
-  outline: none;
-}
-
-.focusList {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.focusList li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: var(--tap);
-}
-
-.focusList a {
-  font-weight: 700;
-}
-
-.actionsGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--space-2);
-}
-
-.reviewList {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.reviewItem {
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  border-left: 5px solid;
-  background: var(--color-surface);
-}
-
-.reviewItem summary {
-  font-weight: 600;
-  cursor: pointer;
-  min-height: var(--tap);
-  display: flex;
-  gap: var(--space-2);
-  align-items: baseline;
-  padding-top: var(--space-2);
-}
-
-.reviewItem p {
-  margin: var(--space-2) 0 0;
-}
-
-.reviewRight {
-  border-color: var(--color-correct);
-}
-
-.reviewRight summary > span:first-child {
-  color: var(--color-correct);
-}
-
-.reviewWrong {
-  border-color: var(--color-wrong);
-}
-
-.reviewWrong summary > span:first-child {
-  color: var(--color-wrong);
-}
-
-.yourAnswer strong {
-  color: var(--color-wrong);
-}
-
-.rightAnswer strong {
-  color: var(--color-correct);
 }
 
 @keyframes pulse {

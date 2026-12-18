@@ -1,0 +1,223 @@
+.intro {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  text-align: center;
+}
+
+.intro h1 {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-3xl);
+}
+
+.bolt {
+  font-size: 2.5rem;
+  animation: zap 1.4s ease-in-out infinite;
+}
+
+.best {
+  font-size: var(--text-lg);
+}
+
+.play {
+  display: grid;
+  gap: var(--space-4);
+  border-radius: var(--radius-lg);
+  transition: background-color 150ms;
+}
+
+.right {
+  animation: okFlash 250ms ease-out;
+}
+
+.wrong {
+  animation: shake 380ms ease-in-out;
+}
+
+.hud {
+  position: sticky;
+  top: calc(var(--header-height) + env(safe-area-inset-top) + var(--space-2));
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-asphalt);
+  color: #fff;
+}
+
+.clock {
+  min-width: 4.25rem;
+  font-family: var(--font-rounded);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-highlight);
+}
+
+.clockLow {
+  color: #ff8a80;
+  animation: pulse 0.6s ease-in-out infinite;
+}
+
+.timeBar {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.15);
+  overflow: hidden;
+}
+
+.timeBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-highlight);
+  transition: width 250ms linear;
+}
+
+.score {
+  min-width: 2.5rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+  text-align: center;
+  font-family: var(--font-rounded);
+  font-size: var(--text-lg);
+  font-weight: 900;
+}
+
+.sign {
+  display: grid;
+  place-items: center;
+}
+
+.prompt {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.choice {
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.choice:active {
+  transform: scale(0.98);
+}
+
+.choiceRight {
+  border-color: var(--color-correct);
+  background: var(--color-correct-bg);
+}
+
+.doneHero {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.bigScore {
+  margin: 0;
+  font-family: var(--font-rounded);
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.doneTitle {
+  margin: 0;
+}
+
+.doneActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.h2 {
+  font-size: var(--text-lg);
+}
+
+.misses {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.misses li + li {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.misses p {
+  margin: 0 0 var(--space-1);
+}
+
+.missPrompt {
+  font-weight: 700;
+}
+
+.missWrong {
+  color: var(--color-wrong);
+}
+
+.missRight {
+  color: var(--color-correct);
+  font-weight: 700;
+}
+
+.missWhy {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@keyframes zap {
+  50% {
+    transform: scale(1.2) rotate(-8deg);
+  }
+}
+
+@keyframes okFlash {
+  from {
+    background-color: var(--color-correct-bg);
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

@@ -8,7 +8,7 @@ import ui from '../../styles/ui.module.css'
 import styles from './PracticePage.module.css'
 
 export function PracticePage() {
-  const { stats } = useProgress()
+  const { stats, state } = useProgress()
   const reviewCount = reviewQueue(QUESTION_BANK, stats).length
 
   return (
@@ -34,6 +34,30 @@ export function PracticePage() {
           <span className={styles.quickSub}>{reviewCount === 0 ? 'All clear!' : `${reviewCount} to fix`}</span>
         </Link>
       </div>
+
+      <ul className={styles.modes} role="list">
+        <li>
+          <Link to="/lightning" className={styles.mode} viewTransition>
+            <span aria-hidden="true">⚡</span>
+            <strong>Lightning</strong>
+            <small>Best: {state.lightningBest}</small>
+          </Link>
+        </li>
+        <li>
+          <Link to="/practice/numbers" className={styles.mode} viewTransition>
+            <span aria-hidden="true">🔢</span>
+            <strong>Numbers</strong>
+            <small>Limits, fines, ages</small>
+          </Link>
+        </li>
+        <li>
+          <Link to="/practice/saved" className={styles.mode} viewTransition>
+            <span aria-hidden="true">⭐</span>
+            <strong>Saved</strong>
+            <small>{state.starred.length} saved</small>
+          </Link>
+        </li>
+      </ul>
 
       <h2 className={styles.sectionTitle}>By topic</h2>
       <ul className={styles.topics} role="list">

@@ -127,6 +127,19 @@ export function ProgressProvider({ children, initialState }: { children: ReactNo
     (docId: string) => commit((s) => ({ ...s, checklist: { ...s.checklist, [docId]: !s.checklist[docId] } })),
     [commit],
   )
+  const toggleStar = useCallback(
+    (qid: string) =>
+      commit((s) => ({ ...s, starred: s.starred.includes(qid) ? s.starred.filter((x) => x !== qid) : [...s.starred, qid] })),
+    [commit],
+  )
+  const recordLightning = useCallback(
+    (score: number) => {
+      const best = score > stateRef.current.lightningBest
+      if (best) commit((s) => ({ ...s, lightningBest: score }), { celebrate: true })
+      return best
+    },
+    [commit],
+  )
   const replaceState = useCallback((next: AppState) => commit(() => next), [commit])
   const resetProgress = useCallback(() => commit((s) => ({ ...emptyState(), settings: s.settings, checklist: s.checklist })), [commit])
   const dismissCelebration = useCallback((id: string) => setCelebrations((c) => c.filter((x) => x.id !== id)), [])
@@ -148,13 +161,15 @@ export function ProgressProvider({ children, initialState }: { children: ReactNo
       recordExam,
       updateSettings,
       toggleChecklist,
+      toggleStar,
+      recordLightning,
       replaceState,
       resetProgress,
       play,
       celebrations,
       dismissCelebration,
     }
-  }, [state, now, celebrations, recordAnswer, recordExam, updateSettings, toggleChecklist, replaceState, resetProgress, play, dismissCelebration])
+  }, [state, now, celebrations, recordAnswer, recordExam, updateSettings, toggleChecklist, toggleStar, recordLightning, replaceState, resetProgress, play, dismissCelebration])
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>
 }

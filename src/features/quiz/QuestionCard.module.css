@@ -14,6 +14,34 @@
   color: var(--color-text-muted);
 }
 
+.tools {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.tool {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin-block: calc(-1 * var(--space-2));
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 1.35rem;
+  color: var(--color-text-muted);
+}
+
+.tool:active {
+  background: var(--color-surface-2);
+}
+
+.starOn {
+  color: #e0a800;
+  animation: pop 350ms var(--ease-spring);
+}
+
 .visual {
   display: grid;
   place-items: center;
@@ -67,6 +95,37 @@
   cursor: default;
 }
 
+.pictureChoices {
+  grid-template-columns: 1fr 1fr;
+}
+
+.pictureChoices .choice {
+  position: relative;
+  justify-content: center;
+  min-height: 8.5rem;
+}
+
+.pictureChoices .letter {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.choicePicture {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+}
+
+.choiceCaption {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+}
+
 .letter {
   display: grid;
   place-items: center;
@@ -89,7 +148,38 @@
   animation: pop 350ms var(--ease-spring);
 }
 
-.right .letter {
+.right .pictureChoices {
+  grid-template-columns: 1fr 1fr;
+}
+
+.pictureChoices .choice {
+  position: relative;
+  justify-content: center;
+  min-height: 8.5rem;
+}
+
+.pictureChoices .letter {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.choicePicture {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+}
+
+.choiceCaption {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.letter {
   background: var(--color-correct);
   color: var(--color-surface);
 }
@@ -100,7 +190,38 @@
   animation: shake 380ms ease-in-out;
 }
 
-.wrong .letter {
+.wrong .pictureChoices {
+  grid-template-columns: 1fr 1fr;
+}
+
+.pictureChoices .choice {
+  position: relative;
+  justify-content: center;
+  min-height: 8.5rem;
+}
+
+.pictureChoices .letter {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.choicePicture {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+}
+
+.choiceCaption {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.letter {
   background: var(--color-wrong);
   color: var(--color-surface);
 }

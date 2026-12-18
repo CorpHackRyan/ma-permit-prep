@@ -70,3 +70,10 @@
   --content-max: 40rem;
   --tap: 2.75rem; /* 44px minimum touch target */
 }
+
+/* Laptops and desktops: use more of the screen. */
+@media (min-width: 64rem) {
+  :root {
+    --content-max: 54rem;
+  }
+}

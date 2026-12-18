@@ -1,0 +1,95 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+  text-decoration: none;
+  justify-self: start;
+}
+
+.header {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.header p {
+  margin: 0;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-highlight);
+  font-size: 2rem;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.h2 {
+  font-size: var(--text-lg);
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.row {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) 0;
+  border: none;
+  background: none;
+  text-align: left;
+}
+
+.prompt {
+  line-height: 1.4;
+}
+
+.answer {
+  justify-self: start;
+  padding: var(--space-1) var(--space-3);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.open {
+  border: none;
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+  font-size: var(--text-base);
+  font-weight: 800;
+  animation: flip 300ms var(--ease-spring);
+}
+
+.page {
+  margin-left: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+@keyframes flip {
+  from {
+    transform: rotateX(80deg);
+  }
+}

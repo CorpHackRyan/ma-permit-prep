@@ -7,6 +7,33 @@
   list-style: none;
 }
 
+.feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+  text-decoration: none;
+  font-size: var(--text-xl);
+}
+
+.feature strong {
+  display: block;
+  font-size: var(--text-lg);
+}
+
+.featureIcon {
+  font-size: 2rem;
+}
+
+.featureSub {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
 .tile {
   display: grid;
   align-content: start;

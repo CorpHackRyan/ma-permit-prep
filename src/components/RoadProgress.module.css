@@ -1,0 +1,35 @@
+.road {
+  position: relative;
+  flex: 1;
+  height: 1.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-asphalt);
+  overflow: hidden;
+}
+
+.lane {
+  position: absolute;
+  inset: 50% 2.2rem auto 0.75rem;
+  height: 2px;
+  translate: 0 -50%;
+  background: repeating-linear-gradient(90deg, var(--color-highlight) 0 10px, transparent 10px 18px);
+  opacity: 0.8;
+}
+
+.flag {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  width: 1.1rem;
+  height: 0.9rem;
+  translate: 0 -50%;
+  border: 1px solid #fff;
+  background: repeating-conic-gradient(#fff 0 25%, #1a1d21 0 50%) 0 0 / 0.45rem 0.45rem;
+}
+
+.car {
+  position: absolute;
+  top: 50%;
+  translate: 0.2rem -55%;
+  transition: left 600ms var(--ease-spring);
+}

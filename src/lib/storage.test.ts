@@ -44,6 +44,13 @@ describe('storage', () => {
     expect(state.checklist).toEqual({ 'us-passport': true })
   })
 
+  it('keeps saved questions and the lightning best, dropping junk', () => {
+    const state = normalizeState({ version: 1, starred: ['lic-001', 'lic-001', 7], lightningBest: 12 })
+    expect(state.starred).toEqual(['lic-001'])
+    expect(state.lightningBest).toBe(12)
+    expect(normalizeState({ version: 1, lightningBest: -3 }).lightningBest).toBe(0)
+  })
+
   it('reports failure instead of throwing when storage is full', () => {
     const full = { setItem: () => { throw new Error('QuotaExceeded') } }
     expect(saveState(emptyState(), full)).toBe(false)

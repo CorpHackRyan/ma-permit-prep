@@ -4,11 +4,15 @@ A study app for the Massachusetts learner's permit test, built for iPhone. All q
 
 - **Practice** by topic, 10 questions at a time, with instant feedback and an explanation.
 - **Review missed**: questions you get wrong come back until you get them right 3 times in a row.
-- **Mock exam**: 25 questions, 18 correct to pass, 25-minute timer (the real format, Ch. 1 p. 16). It survives the app closing.
-- **Road signs**: gallery, flip flashcards, and a sign quiz, using about 66 hand-drawn signs.
+- **Mock exam**: 25 questions, 18 correct to pass, 25-minute timer (the real format, Ch. 1 p. 16). It survives the app closing. Results show a topic breakdown, an answer review you can filter, and a button to retry just the missed questions.
+- **Road signs**: gallery, flip flashcards, and a sign quiz in two formats ("what does this mean?" and "which sign means…?" with picture choices), using about 66 hand-drawn signs.
 - **Study notes** for 13 topics, with 32 scene diagrams (right-of-way, lane markings, parking on hills…).
+- **Lightning Round**: 60 seconds, as many as you can, with your best score saved and your misses explained afterward.
+- **Numbers to know**: every number answer on one self-test page (tap to reveal), plus a Numbers drill.
+- **Save for later** (☆) on any question, and **read aloud** (🔈) using the phone's built-in voice.
 - **Get ready**: an interactive RMV documents checklist (form LIC115) plus the original PDF, and what to expect on permit day.
-- **Motivation**: XP and levels, a daily goal ring, streaks, 17 badges, sounds, confetti, and an exam-readiness meter with a countdown to the test date.
+- **Dash**, the original cartoon-car mascot, reacts to how you're doing.
+- **Motivation**: XP and levels, a daily goal ring, streaks, 19 badges, sounds, confetti, and an exam-readiness meter with a countdown to the test date.
 - **iPhone-first**: add it to the Home Screen and it runs full screen and **works offline**. Supports dark mode, Dynamic Type and Reduce Motion.
 
 There's no account, server or tracking. Progress is saved only on the device (localStorage). Use **Progress → Save backup** to keep a copy or move to a new phone.

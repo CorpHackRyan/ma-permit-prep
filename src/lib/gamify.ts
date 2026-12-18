@@ -2,6 +2,7 @@ import type { Question, Topic } from '../content/types'
 import { addDays, dayKey } from './dates'
 import { PASS_SCORE } from './exam'
 import { topicProgress } from './progress'
+import { isNumberQuestion } from './pools'
 import { isMastered, reviewQueue, type QuestionStats } from './scheduler'
 import type { AppState } from './storage'
 
@@ -142,6 +143,17 @@ export const BADGES: readonly Badge[] = [
   { id: 'alcohol-ace', emoji: '🧠', title: 'Zero Tolerance', description: 'Master 80% of Alcohol & Drugs', earned: (c) => topicMastered(c, 'alcohol', 80) },
   { id: 'jol-expert', emoji: '🪪', title: 'JOL Expert', description: 'Master 80% of Permits & JOL', earned: (c) => topicMastered(c, 'licensing', 80) },
   { id: 'rotary-royalty', emoji: '🔄', title: 'Rotary Royalty', description: 'Master 80% of Right-of-Way', earned: (c) => topicMastered(c, 'right-of-way', 80) },
+  { id: 'speed-demon', emoji: '⚡', title: 'Speed Demon', description: 'Get 10 right in a Lightning Round', earned: (c) => c.state.lightningBest >= 10 },
+  {
+    id: 'number-cruncher',
+    emoji: '🔢',
+    title: 'Number Cruncher',
+    description: 'Master 80% of the number questions',
+    earned: (c) => {
+      const nums = c.bank.filter(isNumberQuestion)
+      return nums.length > 0 && nums.filter((q) => isMastered(c.stats.get(q.id))).length / nums.length >= 0.8
+    },
+  },
   {
     id: 'explorer',
     emoji: '🧭',
