@@ -14,7 +14,7 @@ A study app for one teen getting ready for the **Massachusetts RMV learner's per
 1. **Learn:** I can read short, plain-language lessons, one per manual topic (e.g. right-of-way, signs, Junior Operator License rules, OUI/alcohol laws), each with the manual section it comes from.
 2. **Practice:** I can quiz myself on one topic and see right away whether I'm right, with an explanation and the manual reference.
 3. **Signs:** I can flip through road-sign flashcards (shape, color, meaning) and get quizzed on them.
-4. **Mock exam:** I can take a timed-feel practice test in the real test's format (25 multiple-choice questions, 18 correct to pass, i.e. 72%), with no hints until I finish, then review what I missed.
+4. **Mock exam:** I can take a practice test in the real test's format (25 multiple-choice questions, 18 correct to pass, **25-minute time limit**, per Driver's Manual Ch. 1 p. 16), with no hints until I finish, then review what I missed.
 5. **Weak spots:** questions I miss come back more often until I get them right several times.
 6. **Progress:** I can see how well I know each topic, my mock exam history, an "are you ready?" indicator, and a countdown to my test date with a daily study goal.
 
@@ -31,7 +31,7 @@ The questions have to be **correct and up to date for Massachusetts**. Wrong fac
 
 - **Vite + React 19 + TypeScript** (strict)
 - **React Router** with lazy-loaded routes
-- **Vitest + React Testing Library** for tests
+- **Vitest + React Testing Library** for tests; **oxlint** for linting (the Vite template default, used instead of ESLint)
 - **CSS Modules** with design tokens in CSS variables. No UI library. Mobile-first.
 - **localStorage** for progress. No backend, no accounts.
 - Hosted as a static SPA (e.g. Netlify, Vercel or Cloudflare Pages) with the SPA rewrite rule. Where to host is decided later.
@@ -45,7 +45,7 @@ Build:    npm run build        # tsc -b && vite build
 Preview:  npm run preview
 Test:     npm test             # vitest run
 Watch:    npm run test:watch
-Lint:     npm run lint         # eslint .
+Lint:     npm run lint         # oxlint (ships with the current Vite template)
 Content:  npm run check:content  # validates question bank: schema, citations, unique ids, exactly one correct answer
 ```
 
@@ -115,7 +115,7 @@ export interface Question {
 ## Success Criteria
 
 - [ ] All 6 user stories work on a phone-width screen (375px) and on desktop.
-- [ ] A mock exam has exactly 25 questions, pass is 18 or more correct, and every topic is represented in proportion.
+- [ ] A mock exam has exactly 25 questions, pass is 18 or more correct, a 25-minute timer runs (time out ends the exam), and the topic mix leans toward the areas the manual says the test stresses.
 - [ ] Every question in the app is `verified: true` and has a manual citation (the content check enforces this).
 - [ ] Progress survives a page reload and browser restart (localStorage).
 - [ ] `npm run build`, `npm test` and `npm run lint` all pass.
@@ -134,7 +134,8 @@ export interface Question {
 ## Decisions (answered 2026-12-18)
 
 1. **Manual source:** the official MA Driver's Manual from mass.gov. mass.gov blocks automated downloads, so a person downloads the PDF in a browser and saves it to `docs/source/` (not committed).
-2. **Test format:** no known changes. Plan for 25 questions with 18 to pass, and check this against the manual or RMV page once we have the PDF.
+2. **Test format (confirmed, manual rev. 08/2026, Ch. 1 p. 16):** 25 multiple-choice questions, 18 correct to pass, 25 minutes. The manual says the test stresses alcohol misuse, suspensions, JOL violations, rules of the road and road signs, so those topics get more weight in content and in mock exams.
+   Source file: `docs/source/Drivers_Manual_0426_0826rev.pdf` (140 pages, revised 2026-08-21).
 3. **Driver's ed:** not started yet. Topics follow the manual's chapter order.
 4. **Target test date:** early to mid February 2027. **In scope for V1:** a countdown to a test date she can set, and a daily study pace on the progress screen.
 5. **Hosting:** local only for now. To use it on her phone, run `npm run dev -- --host` (or `npm run preview -- --host`) and open it over home Wi-Fi. Where to deploy is decided later.

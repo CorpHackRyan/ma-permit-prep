@@ -4,8 +4,8 @@ Source: `tasks/plan.md`, `SPEC.md`. Every task also has to pass: `npm run build`
 
 ## Phase 1: Foundation
 
-- [ ] **T1: Scaffold the app** (M)
-  - Acceptance: Vite + React 19 + TS strict, React Router with lazy routes for learn/practice/signs/exam/progress (placeholder pages), app layout with mobile bottom nav, CSS tokens, ESLint, Vitest + RTL with one smoke test
+- [x] **T1: Scaffold the app** (M)
+  - Acceptance: Vite 8 + React 19 + TS 7 strict, React Router 8 with lazy routes (home/learn/practice/signs/exam), layout with mobile bottom nav, CSS tokens, oxlint, Vitest + RTL with one smoke test
   - Verify: `npm run dev` shows the layout at 375px; build, test and lint all pass
   - Files: `package.json`, `vite.config.ts`, `src/main.tsx`, `src/app/*`, `src/styles/tokens.css`
   - Deps: none

@@ -36,7 +36,7 @@ content batches (by manual chapter) run alongside everything else once the check
 Full detail for each task is in `tasks/todo.md`.
 
 ### Phase 1: Foundation
-- [ ] T1 Scaffold the app (Vite/React/TS, ESLint, Vitest, router, layout, design tokens)
+- [x] T1 Scaffold the app (Vite/React/TS, oxlint, Vitest, router, layout, design tokens)
 - [ ] T2 Content types, the `check:content` script, and the topic list taken from the manual's chapters (needs the PDF)
 - [ ] T3 First real content batch: the licensing/JOL chapter, about 25 verified questions
 - [ ] T4 Versioned storage and the progress store

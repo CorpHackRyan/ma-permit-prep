@@ -1,0 +1,53 @@
+/*
+ * Design tokens. Palette borrows from road signage: guide-sign green for
+ * primary actions, warning-sign yellow for highlights, asphalt neutrals.
+ * All text/background pairs meet WCAG AA (4.5:1).
+ */
+:root {
+  /* Neutrals */
+  --color-bg: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #ecebe6;
+  --color-border: #d6d4cc;
+  --color-text: #1c1f23;
+  --color-text-muted: #545a61;
+
+  /* Brand */
+  --color-primary: #0b6b47;        /* guide-sign green */
+  --color-primary-hover: #08553a;
+  --color-on-primary: #ffffff;
+  --color-highlight: #ffd23f;      /* warning-sign yellow, decorative only */
+
+  /* Feedback (always paired with an icon + text) */
+  --color-correct: #146c2e;
+  --color-correct-bg: #e3f3e7;
+  --color-wrong: #b3261e;
+  --color-wrong-bg: #fbe7e5;
+
+  --color-focus: #1f5fbf;
+
+  /* Spacing (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Type */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --leading: 1.5;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --nav-height: 4rem;
+  --content-max: 40rem;
+}
