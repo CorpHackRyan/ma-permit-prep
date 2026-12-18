@@ -1,6 +1,6 @@
 # Spec: MA Permit Prep — V1
 
-Status: draft, waiting for review
+Status: approved 2026-12-18 (open questions answered)
 
 ## Objective
 
@@ -16,7 +16,7 @@ A study app for one teen getting ready for the **Massachusetts RMV learner's per
 3. **Signs:** I can flip through road-sign flashcards (shape, color, meaning) and get quizzed on them.
 4. **Mock exam:** I can take a timed-feel practice test in the real test's format (25 multiple-choice questions, 18 correct to pass, i.e. 72%), with no hints until I finish, then review what I missed.
 5. **Weak spots:** questions I miss come back more often until I get them right several times.
-6. **Progress:** I can see how well I know each topic, my mock exam history, and an "are you ready?" indicator.
+6. **Progress:** I can see how well I know each topic, my mock exam history, an "are you ready?" indicator, and a countdown to my test date with a daily study goal.
 
 ## Content: the main risk
 
@@ -131,11 +131,11 @@ export interface Question {
 - AI tutor ("explain this differently"): needs an API key and a backend.
 - Practice for the road test (driving skills checklist): a different test.
 
-## Open Questions
+## Decisions (answered 2026-12-18)
 
-1. **Manual source:** Do you have the current MA Driver's Manual PDF, or should I pull it from mass.gov? Every question will be built from it.
-2. **Test format:** I'm assuming 25 questions and 18 to pass. I'll check this against the current RMV page, but if you know about recent changes (test taken online or in person, a time limit), tell me.
-3. **Driver's ed:** Is she taking a driver's ed course? If so, I can match the topic order to the course.
-4. **Test date:** If there's a target date, I can add a countdown and a study pace ("12 questions a day").
-5. **Hosting:** Local only for now, or deployed somewhere she can open on her phone?
-6. **Git:** This folder isn't a git repo yet, and it has two unrelated files (`artist_list.txt`, `missing_artists.md`). Should I `git init` and leave those files out?
+1. **Manual source:** the official MA Driver's Manual from mass.gov. mass.gov blocks automated downloads, so a person downloads the PDF in a browser and saves it to `docs/source/` (not committed).
+2. **Test format:** no known changes. Plan for 25 questions with 18 to pass, and check this against the manual or RMV page once we have the PDF.
+3. **Driver's ed:** not started yet. Topics follow the manual's chapter order.
+4. **Target test date:** early to mid February 2027. **In scope for V1:** a countdown to a test date she can set, and a daily study pace on the progress screen.
+5. **Hosting:** local only for now. To use it on her phone, run `npm run dev -- --host` (or `npm run preview -- --host`) and open it over home Wi-Fi. Where to deploy is decided later.
+6. **Git:** repo set up on `main`. The unrelated artist files stay untracked.
